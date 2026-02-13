@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Naho ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family:'Segoe UI', sans-serif;
+    background:black;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+/* CIELO ESTRELLADO */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:transparent;
+    overflow:hidden;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* CONTENIDO */
+.container{
+    position:relative;
+    z-index:2;
+    max-width:350px;
+}
+
+img{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(255,105,180,0.7);
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:26px;
+    min-height:40px;
+    border-right:3px solid pink;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+p{
+    font-size:16px;
+    line-height:1.5;
+    opacity:0;
+    animation:fadeIn 3s forwards;
+    animation-delay:4s;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+button{
+    margin-top:20px;
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff2e63;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff5e8a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+    <img src="nosotros.jpg" alt="Nosotros ❤️">
+    <h1 id="typewriter"></h1>
+    <p>
+        Mi chiquitita preciosa…<br><br>
+        Desde que llegaste a mi vida todo es más bonito.  
+        Quiero muchos 14/06 más contigo, muchos viajes, muchas risas  
+        y muchos San Valentines juntos.<br><br>
+        Gracias por existir en mi vida. ❤️
+    </p>
+    <button onclick="alert('Te amo infinito mi Naho ❤️')">Siempre tú 💕</button>
+</div>
+
+<script>
+// GENERAR ESTRELLAS
+const starsContainer=document.querySelector(".stars");
+for(let i=0;i<120;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(Math.random()*3+1)+"s";
+    starsContainer.appendChild(star);
+}
+
+// EFECTO MAQUINA DE ESCRIBIR
+const text="Naho, mi eterno San Valentín ❤️";
+let i=0;
+function typeWriter(){
+    if(i<text.length){
+        document.getElementById("typewriter").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typeWriter,80);
+    }
+}
+typeWriter();
+</script>
+
+</body>
+</html>
